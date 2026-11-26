@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>Employee Directory</h1>
+            <p>Register employees, track salaries & manage team</p>
+        </div>
+
+        <!-- Form Card -->
+        <div class="card form-card">
+            <div id="errorMsg" class="error-msg"></div>
+
+            <form id="employeeForm" novalidate>
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="empName">Employee Name</label>
+                        <input type="text" id="empName" placeholder="e.g. Aarav Patel">
+                    </div>
+
+                    <div class="field">
+                        <label for="empEmail">Email Address</label>
+                        <input type="email" id="empEmail" placeholder="e.g. aarav@gmail.com">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="empDept">Department</label>
+                        <select id="empDept">
+                            <option value="">Choose department</option>
+                            <option value="IT">IT</option>
+                            <option value="HR">HR</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Sales">Sales</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="empSalary">Salary (₹)</label>
+                        <input type="number" id="empSalary" placeholder="e.g. 30000">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Register Employee</button>
+            </form>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat-item">
+                <span>Total Employees</span>
+                <h3 id="totalEmployees">0</h3>
+            </div>
+            <div class="stat-item">
+                <span>Average Salary</span>
+                <h3 id="avgSalary">₹0</h3>
+            </div>
+            <div class="stat-item">
+                <span>Highest Salary</span>
+                <h3 id="highestSalary">₹0</h3>
+            </div>
+        </div>
+
+        <!-- List Header + Filter -->
+        <div class="list-top">
+            <h2>Registered Employees</h2>
+            <select id="deptFilter" class="filter-select">
+                <option value="All">All Departments</option>
+                <option value="IT">IT</option>
+                <option value="HR">HR</option>
+                <option value="Finance">Finance</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Sales">Sales</option>
+            </select>
+        </div>
+
+        <!-- Employee Cards -->
+        <div id="employeeList" class="emp-grid">
+            <p class="empty-text">No employees registered yet.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
